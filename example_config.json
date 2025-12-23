@@ -1,0 +1,114 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "name": "Oleksandr Hannenko",
+      "role": "Lead",
+      "bu": "Leadership",
+      "allocation": {
+        "Leadership": 100
+      }
+    },
+    {
+      "id": 2,
+      "name": "Kateryna Koliieva",
+      "role": "Key AQA",
+      "bu": "QA Team",
+      "allocation": {
+        "QA Team": 100
+      }
+    },
+    {
+      "id": 3,
+      "name": "Lalit Kumar",
+      "role": "Lead",
+      "bu": "Leadership",
+      "allocation": {
+        "Leadership": 70,
+        "QA Team": 30
+      }
+    },
+    {
+      "id": 4,
+      "name": "Viktoriia Ivanova",
+      "role": "Key AQA",
+      "bu": "QA Team",
+      "allocation": {
+        "QA Team": 80,
+        "Development": 20
+      }
+    },
+    {
+      "id": 5,
+      "name": "Niveidha G-R",
+      "role": "Key AQA",
+      "bu": "QA Team",
+      "allocation": {
+        "QA Team": 100
+      }
+    },
+    {
+      "id": 6,
+      "name": "Shyamasundar Mohapatra",
+      "role": "Key AQA",
+      "bu": "QA Team",
+      "allocation": {
+        "QA Team": 100
+      }
+    },
+    {
+      "id": 7,
+      "name": "Deepak Pruthi",
+      "role": "Key AQA",
+      "bu": "QA Team",
+      "allocation": {
+        "QA Team": 100
+      }
+    }
+  ],
+  "business_units": [
+    "Leadership",
+    "QA Team",
+    "Development",
+    "Infrastructure"
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Test Automation Framework",
+      "bu": "QA Team",
+      "status": "Active"
+    },
+    {
+      "id": 2,
+      "name": "API Testing Suite",
+      "bu": "QA Team",
+      "status": "Active"
+    },
+    {
+      "id": 3,
+      "name": "Performance Testing",
+      "bu": "QA Team",
+      "status": "Active"
+    },
+    {
+      "id": 4,
+      "name": "Team Management & Planning",
+      "bu": "Leadership",
+      "status": "Active"
+    },
+    {
+      "id": 5,
+      "name": "CI/CD Pipeline Maintenance",
+      "bu": "Infrastructure",
+      "status": "Active"
+    },
+    {
+      "id": 6,
+      "name": "Code Review & Quality Assurance",
+      "bu": "Development",
+      "status": "Active"
+    }
+  ],
+  "timestamp": "2024-12-23T10:30:00"
+}

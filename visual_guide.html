@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Dashboard - Guida Visuale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #1f77b4 0%, #2ca02c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section h2 {
+            color: #1f77b4;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1f77b4;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .step-by-step {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: #1f77b4;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .step-content p {
+            color: #666;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #1f77b4;
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Team Resource Management Dashboard</h1>
+            <p>Guida Completa all'Utilizzo</p>
+        </header>
+        
+        <div class="content">
+            <!-- Introduzione -->
+            <div class="section">
+                <h2>📋 Introduzione</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+                    Questa dashboard interattiva ti permette di gestire in modo efficiente le risorse del tuo team di automazione. 
+                    Puoi allocare le persone su diverse Business Unit, tracciare i task, visualizzare analytics e molto altro.
+                </p>
+                
+                <div class="info-box">
+                    <strong>💡 Info:</strong> La dashboard è costruita con Streamlit e offre un'interfaccia intuitiva per la gestione delle risorse in tempo reale.
+                </div>
+            </div>
+            
+            <!-- Caratteristiche -->
+            <div class="section">
+                <h2>✨ Caratteristiche Principali</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>👥 Gestione Risorse</h3>
+                        <p>Aggiungi, modifica e rimuovi membri del team. Distingui tra risorse permanenti e temporanee.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📊 Allocazione Flessibile</h3>
+                        <p>Dividi le risorse su più BU con percentuali personalizzabili. Visualizza l'allocazione in tempo reale.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🏢 Business Units</h3>
+                        <p>Crea e gestisci BU personalizzate. Assegna risorse e task a ciascuna BU.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📋 Task Management</h3>
+                        <p>Associa task alle BU. Monitora lo stato e gestisci le priorità.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📈 Analytics Avanzate</h3>
+                        <p>Grafici interattivi, metriche FTE, distribuzione per ruolo e report dettagliati.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>💾 Backup & Export</h3>
+                        <p>Esporta la configurazione in JSON. Scarica report in CSV per analisi esterne.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Installazione -->
+            <div class="section">
+                <h2>🛠️ Installazione Rapida</h2>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Installa le dipendenze</h4>
+                            <p>Apri il terminale e esegui:</p>
+                            <div class="code-block">pip install -r requirements.txt</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Avvia la dashboard</h4>
+                            <p>Usa lo script di avvio rapido:</p>
+                            <div class="code-block">./start_dashboard.sh</div>
+                            <p>Oppure avvia direttamente Streamlit:</p>
+                            <div class="code-block">streamlit run team_dashboard.py</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Accedi alla dashboard</h4>
+                            <p>La dashboard si aprirà automaticamente nel browser all'indirizzo:</p>
+                            <div class="success-box">
+                                <strong>✅ URL:</strong> http://localhost:8501
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Guida all'uso -->
+            <div class="section">
+                <h2>📖 Come Usare la Dashboard</h2>
+                
+                <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">1️⃣ Aggiungere una Risorsa</h3>
+                <div class="step-by-step">
+                    <p><strong>Posizione:</strong> Sidebar → Tab "👥 Persone"</p>
+                    <ol style="margin-left: 20px; margin-top: 15px; line-height: 2;">
+                        <li>Inserisci il <strong>Nome</strong> completo della risorsa</li>
+                        <li>Seleziona il <strong>Ruolo</strong> (Lead, Key AQA, Developer, etc.)</li>
+                        <li>Scegli la <strong>Business Unit</strong> iniziale</li>
+                        <li>Spunta <strong>"Risorsa Temporanea"</strong> se applicabile</li>
+                        <li>Clicca su <strong>"➕ Aggiungi Risorsa"</strong></li>
+                    </ol>
+                </div>
+                
+                <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">2️⃣ Modificare l'Allocazione</h3>
+                <div class="step-by-step">
+                    <p><strong>Posizione:</strong> Tab principale "👥 Gestione Allocazioni"</p>
+                    <ol style="margin-left: 20px; margin-top: 15px; line-height: 2;">
+                        <li>Seleziona la risorsa dal menu a tendina</li>
+                        <li>Usa gli <strong>slider</strong> per distribuire le percentuali</li>
+                        <li>Assicurati che il totale sia <strong>esattamente 100%</strong></li>
+                        <li>Visualizza il grafico a torta in tempo reale</li>
+                        <li>Clicca <strong>"💾 Salva Allocazione"</strong></li>
+                    </ol>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Importante:</strong> Il pulsante di salvataggio si abilita solo quando il totale è esattamente 100%
+                    </div>
+                    
+                    <h4 style="margin-top: 20px;">Esempio di Split:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Business Unit</th>
+                                <th>Allocazione %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Leadership</td>
+                                <td>30%</td>
+                            </tr>
+                            <tr>
+                                <td>QA Team</td>
+                                <td>50%</td>
+                            </tr>
+                            <tr>
+                                <td>Development</td>
+                                <td>20%</td>
+                            </tr>
+                            <tr style="background: #d4edda; font-weight: bold;">
+                                <td>TOTALE</td>
+                                <td>100% ✅</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">3️⃣ Visualizzare Analytics</h3>
+                <div class="step-by-step">
+                    <p><strong>Posizione:</strong> Tab principale "📊 Analytics"</p>
+                    <p>Nella sezione Analytics troverai:</p>
+                    <ul style="margin-left: 20px; margin-top: 15px; line-height: 2;">
+                        <li><strong>FTE per BU:</strong> Grafico a barre con Full Time Equivalent</li>
+                        <li><strong>Composizione Team:</strong> Grafico a torta per distribuzione ruoli</li>
+                        <li><strong>Tabella Dettagliata:</strong> Vista completa di tutte le allocazioni</li>
+                        <li><strong>Export CSV:</strong> Scarica report per analisi esterne</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Metriche -->
+            <div class="section">
+                <h2>📊 Metriche in Dashboard</h2>
+                <p>In alto nella dashboard troverai sempre 4 metriche chiave:</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>👥 Risorse Totali</h3>
+                        <p>Numero totale di membri del team, incluse risorse permanenti e temporanee</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🏢 Business Units</h3>
+                        <p>Numero di BU configurate e attive nel sistema</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📋 Task Attivi</h3>
+                        <p>Conteggio dei task in stato "Active" associati alle BU</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>⏱️ Risorse Temporanee</h3>
+                        <p>Numero di risorse marcate come temporanee</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Best Practices -->
+            <div class="section">
+                <h2>💡 Best Practices</h2>
+                
+                <div class="success-box">
+                    <h4 style="margin-bottom: 10px;">✅ Allocazione Risorse</h4>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Distribuisci sempre al 100% (validazione obbligatoria)</li>
+                        <li>Usa incrementi del 5% per maggiore precisione</li>
+                        <li>Considera la capacità effettiva della risorsa</li>
+                        <li>Marca chiaramente le risorse temporanee</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4 style="margin-bottom: 10px;">📁 Organizzazione BU</h4>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Crea BU specifiche per progetto o funzione</li>
+                        <li>Mantieni nomi BU chiari e consistenti</li>
+                        <li>Raggruppa task correlati nella stessa BU</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h4 style="margin-bottom: 10px;">⚠️ Task Management</h4>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Associa task alla BU principale responsabile</li>
+                        <li>Usa nomi task descrittivi e specifici</li>
+                        <li>Rimuovi task completati per mantenere ordine</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- FAQ -->
+            <div class="section">
+                <h2>❓ Domande Frequenti</h2>
+                
+                <h4 style="color: #667eea; margin-top: 25px;">Posso allocare una risorsa su più di 2 BU?</h4>
+                <p style="margin-left: 20px; margin-top: 10px;">
+                    Sì! Puoi distribuire una risorsa su quante BU vuoi, basta che il totale sia 100%. 
+                    Ad esempio: Leadership 20%, QA Team 30%, Development 30%, Infrastructure 20%.
+                </p>
+                
+                <h4 style="color: #667eea; margin-top: 25px;">I dati vengono salvati permanentemente?</h4>
+                <p style="margin-left: 20px; margin-top: 10px;">
+                    No, la dashboard usa session_state temporaneo. Per salvare i dati, usa la funzione 
+                    "📥 Esporta Configurazione" per creare backup JSON.
+                </p>
+                
+                <h4 style="color: #667eea; margin-top: 25px;">Come distinguo le risorse temporanee?</h4>
+                <p style="margin-left: 20px; margin-top: 10px;">
+                    Le risorse temporanee hanno "(Temp)" nel loro ruolo. Inoltre, c'è una metrica dedicata 
+                    in alto che mostra il conteggio totale.
+                </p>
+                
+                <h4 style="color: #667eea; margin-top: 25px;">Posso esportare i dati in Excel?</h4>
+                <p style="margin-left: 20px; margin-top: 10px;">
+                    Puoi esportare la tabella dettagliata in formato CSV dalla sezione Analytics. 
+                    Il CSV può essere aperto con Excel per ulteriori elaborazioni.
+                </p>
+            </div>
+            
+            <!-- Troubleshooting -->
+            <div class="section">
+                <h2>🔧 Troubleshooting</h2>
+                
+                <h4 style="color: #dc3545; margin-top: 25px;">La dashboard non si avvia</h4>
+                <div class="code-block">
+# Reinstalla le dipendenze
+pip install --upgrade streamlit pandas plotly python-pptx
+                </div>
+                
+                <h4 style="color: #dc3545; margin-top: 25px;">Errore "port already in use"</h4>
+                <div class="code-block">
+# Usa una porta diversa
+streamlit run team_dashboard.py --server.port 8502
+                </div>
+                
+                <h4 style="color: #dc3545; margin-top: 25px;">Gli slider non funzionano correttamente</h4>
+                <p style="margin-left: 20px; margin-top: 10px;">
+                    Assicurati di avere una versione aggiornata di Streamlit (>= 1.28.0). 
+                    Aggiorna con: <code>pip install --upgrade streamlit</code>
+                </p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🎯 Team Resource Management Dashboard</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Versione 1.0.0 | Sviluppato con ❤️ usando Streamlit</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                Documentazione completa disponibile in README.md
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
